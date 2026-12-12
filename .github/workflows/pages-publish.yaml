@@ -1,6 +1,6 @@
 on:         # Eseguita quando pusha su master
   push:
-    branches: [master] 
+    branches: [main] 
 
 permissions:
   contents: read
