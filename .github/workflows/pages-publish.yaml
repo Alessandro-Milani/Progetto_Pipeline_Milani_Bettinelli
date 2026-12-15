@@ -2,25 +2,24 @@ name: prova pipeline, useless
 
 on:
   push:
-    # se pushi su main o su bettinelli avvia la pipeline
     branches: [main, bettinelli]
 
 permissions:
   contents: read
   pages: write
-  id-token: write # autorizza la pipeline a pubblicare il sito al posto del programmatore
+  id-token: write
+  actions: read
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # QUESTO STEP VIENE ESEGUITO SOLO SE IL BRANCH È "bettinelli"
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
       - name: Cambia colore titolo su branch bettinelli
         if: github.ref == 'refs/heads/bettinelli'
         run: |
@@ -33,16 +32,18 @@ jobs:
           COMMIT=${GITHUB_SHA::7}
           sed -i "s/__DATA__/$DATA/g; s/__COMMIT__/$COMMIT/g" index.html
 
-
-
-
-
-        #tutte le cose vanno messe prima di questo
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
 
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
