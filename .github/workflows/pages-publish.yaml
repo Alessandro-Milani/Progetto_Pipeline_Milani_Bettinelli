@@ -35,3 +35,10 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Inserisci data e commit nel footer
+        run: |
+          DATA=$(TZ='Europe/Rome' date +%d-%m-%Y)
+          COMMIT=${GITHUB_SHA::7}
+          sed -i "s/__DATA__/$DATA/g; s/__COMMIT__/$COMMIT/g" index.html
+  
