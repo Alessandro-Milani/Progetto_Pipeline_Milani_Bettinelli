@@ -11,4 +11,989 @@
         M0LOTOV prova 2??
     </h1>    
 </body>
+</html><!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guida all'identità digitale per adolescenti: opinioni a confronto, funzionamento tecnico di SPID e CIE, livelli eIDAS, pro e contro sui social network.">
+  <meta property="og:title" content="Identità Digitale: Uso Consapevole per Adolescenti">
+  <meta property="og:description" content="Dalle opinioni a freddo ai fatti tecnici: come funzionano SPID, CieID, privacy e sicurezza online.">
+  <title>Identità Digitale | Guida Consapevole per Adolescenti</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-light: #1e293b;
+      --primary: #38bdf8;
+      --secondary: #818cf8;
+      --accent: #34d399;
+      --danger: #fb7185;
+      --warning: #fbbf24;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    #navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    #hero {
+      padding: 4.2rem 1.5rem 3.2rem;
+      text-align: center;
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 70%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.03em;
+    }
+
+    .key-message {
+      max-width: 760px;
+      margin: 0 auto 2rem;
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      padding: 1.2rem 1.5rem;
+      border-radius: var(--radius);
+      border-left: 4px solid var(--primary);
+    }
+
+    .key-message strong {
+      color: var(--text);
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      text-decoration: none;
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #0b1120;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    section {
+      padding: 3.5rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 2rem;
+    }
+
+    .section-tag {
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 760px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+
+    .card-quote {
+      border-top: 4px solid var(--secondary);
+    }
+
+    .quote-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .takeaway {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background: rgba(129, 140, 248, 0.12);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .flow-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: var(--surface-light);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      margin-top: 1.5rem;
+      border: 1px dashed var(--primary);
+    }
+
+    .flow-step {
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+      padding: 0.8rem;
+    }
+
+    .flow-arrow {
+      font-size: 1.5rem;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .level-badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .lvl-1 { background: rgba(251, 191, 36, 0.15); color: var(--warning); }
+    .lvl-2 { background: rgba(56, 189, 248, 0.15); color: var(--primary); }
+    .lvl-3 { background: rgba(52, 211, 153, 0.15); color: var(--accent); }
+
+    .card-pro {
+      border-top: 4px solid var(--accent);
+    }
+
+    .card-contro {
+      border-top: 4px solid var(--danger);
+    }
+
+    .custom-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 0.8rem;
+    }
+
+    .custom-list li {
+      padding-left: 1.4rem;
+      position: relative;
+    }
+
+    .card-pro .custom-list li::before {
+      content: "+";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .card-contro .custom-list li::before {
+      content: "!";
+      position: absolute;
+      left: 0;
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 1rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .quiz-item {
+      margin-bottom: 1.4rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quiz-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.7rem;
+    }
+
+    .quiz-options label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--surface-light);
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .quiz-options label:hover {
+      background: #273549;
+    }
+
+    #quiz-risultato {
+      margin-top: 1.2rem;
+      padding: 1rem 1.2rem;
+      border-radius: 10px;
+      display: none;
+      font-weight: 600;
+    }
+
+    #azione-finale {
+      background: linear-gradient(135deg, #131c31 0%, #1e293b 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .action-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .action-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .check-card {
+      background: var(--bg);
+      padding: 1.1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .qr-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+      text-align: center;
+    }
+
+    .qr-card img {
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 8px;
+      margin: 0.6rem auto;
+      display: block;
+    }
+
+    #footer {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .sources {
+      margin-top: 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    #intestazione-pdf,
+    #footer-pdf {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        margin: 1.4cm;
+        size: A4;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 10.5pt;
+        line-height: 1.45;
+      }
+
+      #navbar,
+      #hero,
+      #opinioni-freddo,
+      #quiz-interattivo,
+      #azione-finale,
+      #footer,
+      .no-print {
+        display: none !important;
+      }
+
+      #intestazione-pdf {
+        display: block !important;
+        border-bottom: 2px solid #0284c7;
+        padding-bottom: 0.7rem;
+        margin-bottom: 1.3rem;
+      }
+
+      .pdf-main-title {
+        font-size: 17pt;
+        font-weight: 800;
+        color: #0f172a !important;
+        margin-bottom: 0.2rem;
+      }
+
+      #intestazione-pdf p {
+        font-size: 9pt;
+        color: #475569 !important;
+      }
+
+      #footer-pdf {
+        display: block !important;
+        margin-top: 1.4rem;
+        padding-top: 0.6rem;
+        border-top: 1px solid #cbd5e1;
+        font-size: 8.5pt;
+        color: #475569 !important;
+        text-align: center;
+      }
+
+      #conoscenze-base {
+        padding: 0 !important;
+      }
+
+      #conoscenze-base .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+
+      .section-tag {
+        color: #0284c7 !important;
+      }
+
+      h2 {
+        font-size: 13.5pt;
+        color: #0f172a !important;
+        margin-top: 1rem;
+        page-break-after: avoid;
+      }
+
+      h3 {
+        font-size: 11pt;
+        color: #1e293b !important;
+        page-break-after: avoid;
+      }
+
+      .section-desc,
+      p,
+      li,
+      td {
+        color: #1f2937 !important;
+      }
+
+      .card,
+      .flow-box,
+      .table-wrapper {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        margin-bottom: 0.85rem;
+        padding: 1rem !important;
+      }
+
+      th {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border-bottom: 1px solid #94a3b8 !important;
+      }
+
+      td {
+        border-bottom: 1px solid #e2e8f0 !important;
+        padding: 0.65rem 0.8rem !important;
+      }
+
+      .level-badge {
+        border: 1px solid #94a3b8 !important;
+        background: #f8fafc !important;
+        color: #0f172a !important;
+      }
+
+      a {
+        color: #0284c7 !important;
+        text-decoration: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="nav-container">
+      <div class="brand">ID<span>Digitale</span> · Ed. Civica &amp; TPSIT</div>
+      <ul class="nav-links">
+        <li><a href="#opinioni-freddo">Opinioni</a></li>
+        <li><a href="#definizione">Cos'è</a></li>
+        <li><a href="#livelli-sicurezza">Livelli eIDAS</a></li>
+        <li><a href="#pro-contro">Pro &amp; Contro</a></li>
+        <li><a href="#spid-vs-cie">SPID vs CIE</a></li>
+        <li><a href="#quiz-interattivo">Quiz</a></li>
+        <li><a href="#azione-finale">Scarica PDF</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header id="hero">
+    <div class="container">
+      <span class="badge">Target: Studenti &amp; Adolescenti (14–18 anni)</span>
+      <h1>La tua identità digitale non è un semplice login</h1>
+      <p class="key-message">
+        <strong>Messaggio chiave:</strong> L'identità digitale ha lo stesso valore legale della tua carta d'identità fisica: ti apre le porte ai servizi essenziali e riduce i profili falsi, ma usarla senza consapevolezza espone i tuoi dati personali.
+      </p>
+      <div class="hero-buttons">
+        <a href="#conoscenze-base" class="btn btn-primary">Esplora le conoscenze base</a>
+        <a href="guida-identita-digitale.pdf" download class="btn btn-outline">Scarica PDF Riassuntivo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="opinioni-freddo">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Punto di partenza</span>
+          <h2>Le nostre opinioni a freddo prima della ricerca</h2>
+          <p class="section-desc">Prima di studiare norme europee e architetture informatiche, ci siamo chiesti: ha senso usare un'identità digitale certificata ovunque, anche sui social network?</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card card-quote">
+            <div class="quote-author">Pensiero a freddo · Milani</div>
+            <p>
+              "Credo che avere un'identità digitale sia molto comoda e importante soprattutto in ambiti medici e giuridici, per prevenire scambi di identità e incidenti del genere. Tuttavia, ritengo che in ambiti più liberi come possono essere i social sia più rischioso poter concedere i propri dati personali a chiunque, a meno che non si punti ad essere un personaggio che diffonde informazioni o notizie e che in qualche modo deve essere qualificato e certificato."
+            </p>
+            <div class="takeaway">
+              <strong>Sintesi:</strong> Identità digitale fondamentale nei servizi ufficiali, ma rischiosa sui social se manca consapevolezza.
+            </div>
+          </article>
+
+          <article class="card card-quote">
+            <div class="quote-author">Pensiero a freddo · Bettinelli</div>
+            <p>
+              "All'inizio l'identità digitale sembra solo un passaggio burocratico in più rispetto al classico 'Accedi con Google' o all'iscrizione con email e password. Però, pensando a quanto è facile oggi creare account falsi o rubare profili su Instagram e TikTok, avere un sistema garantito dallo Stato può proteggerci, a patto che non diventi un modo per controllare tutto quello che facciamo online."
+            </p>
+            <div class="takeaway">
+              <strong>Sintesi:</strong> Utile per bloccare furti d'identità e fake, purché resti garantita la libertà degli utenti.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="conoscenze-base">
+      <div class="container">
+
+        <div id="intestazione-pdf">
+          <div class="pdf-main-title">Guida Base all'Identità Digitale (SPID, CIE e Sicurezza)</div>
+          <p>Scheda riassuntiva di Educazione Civica e TPSIT · Progetto Milani &amp; Bettinelli</p>
+        </div>
+
+        <div id="definizione" class="section-header">
+          <span class="section-tag">1. Le basi tecniche</span>
+          <h2>Cos'è l'identità digitale e come funziona l'accesso</h2>
+          <p class="section-desc">
+            L'<strong>identità digitale</strong> è l'insieme delle informazioni, delle credenziali e degli attributi che rappresentano una persona fisica all'interno di un sistema informatico. A livello europeo (Regolamento <strong>eIDAS</strong>) ha lo stesso valore legale dei documenti cartacei.
+          </p>
+        </div>
+
+        <div id="attori-sistema" class="card" style="margin-bottom: 2rem;">
+          <h3>I due protagonisti ogni volta che fai login</h3>
+          <p>Quando accedi a un sito o a un'app tramite identità digitale, dialogano tra loro due soggetti distinti:</p>
+          <div class="grid-2" style="margin-top: 1rem;">
+            <div>
+              <h4 style="color: var(--primary); margin-bottom: 0.3rem;">1. Identity Provider (IdP)</h4>
+              <p>È l'ente certificato che verifica chi sei, custodisce in sicurezza i tuoi dati anagrafici e garantisce la tua identità (es. Ministero dell'Interno per la CIE, oppure Poste, Aruba, InfoCert per SPID).</p>
+            </div>
+            <div>
+              <h4 style="color: var(--accent); margin-bottom: 0.3rem;">2. Service Provider (SP)</h4>
+              <p>È l'ente pubblico o privato che eroga il servizio online che vuoi usare (es. il Registro Elettronico della scuola, il Fascicolo Sanitario, l'app IO o una piattaforma aderente).</p>
+            </div>
+          </div>
+
+          <div class="flow-box">
+            <div class="flow-step">
+              <strong>Passo 1 · Service Provider</strong><br>
+              Clicchi su "Entra con SPID / CIE" sul sito che vuoi visitare.
+            </div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">
+              <strong>Passo 2 · Identity Provider</strong><br>
+              Vieni reindirizzato al tuo IdP, inserisci credenziali/PIN e confermi l'accesso.
+            </div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-step">
+              <strong>Passo 3 · Autorizzazione</strong><br>
+              L'IdP conferma la tua identità al sito e puoi usare il servizio.
+            </div>
+          </div>
+        </div>
+
+        <div id="livelli-sicurezza" style="margin-bottom: 2.5rem;">
+          <span class="section-tag">2. Sicurezza europea (eIDAS)</span>
+          <h2>I tre livelli di sicurezza dell'autenticazione</h2>
+          <div class="grid-3" style="margin-top: 1.2rem;">
+            <div class="card">
+              <span class="level-badge lvl-1">Livello 1 · Basso</span>
+              <h3>Solo ciò che sai</h3>
+              <p>Richiede esclusivamente <strong>nome utente e password</strong>. Offre una protezione minima ed è adatto solo a servizi a basso rischio.</p>
+            </div>
+            <div class="card">
+              <span class="level-badge lvl-2">Livello 2 · Significativo</span>
+              <h3>Autenticazione a 2 fattori</h3>
+              <p>Combina <strong>qualcosa che conosci</strong> (password) e <strong>qualcosa che possiedi</strong> (un codice temporaneo OTP o una notifica push confermata sullo smartphone).</p>
+            </div>
+            <div class="card">
+              <span class="level-badge lvl-3">Livello 3 · Elevato</span>
+              <h3>Supporto fisico crittografico</h3>
+              <p>Richiede un <strong>dispositivo fisico sicuro con microchip</strong> (come la CIE appoggiata al sensore NFC del telefono) sbloccabile tramite PIN personale.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="architettura-identita" style="margin-bottom: 2.5rem;">
+          <span class="section-tag">3. Architettura e Privacy</span>
+          <h2>Identità federata vs. Identità decentralizzata</h2>
+          <div class="grid-2" style="margin-top: 1.2rem;">
+            <div class="card">
+              <h3>Identità Federata (es. SPID)</h3>
+              <p>L'Identity Provider fa da intermediario in ogni singolo accesso. Di conseguenza, l'IdP registra <strong>quali servizi utilizzi e quando li utilizzi</strong>. È comoda, ma concentra molte informazioni sulle tue abitudini presso un unico gestore.</p>
+            </div>
+            <div class="card">
+              <h3>Identità Decentralizzata (es. IT-Wallet / EUDI Wallet)</h3>
+              <p>Le credenziali verificate vengono salvate <strong>direttamente sul dispositivo del cittadino</strong>. Quando accedi a un servizio, mostri i dati direttamente al Service Provider senza che l'ente emittente venga informato di ogni tuo movimento.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="pro-contro" style="margin-bottom: 2.5rem;">
+          <span class="section-tag">4. Analisi critica</span>
+          <h2>Pro e contro dell'identità digitale (soprattutto sui social)</h2>
+          <div class="grid-2" style="margin-top: 1.2rem;">
+            <div class="card card-pro">
+              <h3>I vantaggi (Pro)</h3>
+              <ul class="custom-list">
+                <li><strong>Accountability e stop ai fake:</strong> collegare l'account a un'identità reale riduce profili falsi, bot, truffe online e casi di cyberbullismo.</li>
+                <li><strong>Verifica reale dell'età:</strong> permette di tutelare i minori dall'accesso a contenuti vietati senza dover caricare foto dei documenti su siti poco sicuri.</li>
+                <li><strong>Valore legale e velocità:</strong> accesso unico a scuola, sanità, bonus cultura e servizi pubblici senza decine di password diverse.</li>
+                <li><strong>Minimizzazione dei dati (Divulgazione selettiva):</strong> con le tecnologie moderne puoi dimostrare solo un attributo (es. "ho più di 14 anni") senza rivelare nome, cognome o indirizzo.</li>
+              </ul>
+            </div>
+
+            <div class="card card-contro">
+              <h3>I rischi e i limiti (Contro)</h3>
+              <ul class="custom-list">
+                <li><strong>Single Point of Failure:</strong> se l'Identity Provider subisce un guasto o il tuo account viene bloccato, resti tagliato fuori contemporaneamente da tutti i servizi collegati.</li>
+                <li><strong>Fine dell'anonimato legittimo:</strong> su social e forum l'anonimato protegge anche giornalisti, attivisti, chi denuncia illeciti o ragazzi che vogliono esprimersi senza timore di ritorsioni.</li>
+                <li><strong>Rischio di profilazione e data breach:</strong> cedere troppi dati anagrafici a piattaforme commerciali aumenta il valore dei tuoi dati in caso di furto informatico.</li>
+                <li><strong>Divario digitale (Digital Divide):</strong> chi non possiede uno smartphone con NFC o competenze digitali rischia di restare escluso dai servizi.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="spid-vs-cie" style="margin-bottom: 2.5rem;">
+          <span class="section-tag">5. Gli strumenti in Italia</span>
+          <h2>Confronto tecnico: SPID vs. CIE (e app CieID)</h2>
+          <div class="table-wrapper" style="margin-top: 1.2rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Caratteristica</th>
+                  <th>SPID</th>
+                  <th>CIE (Carta d'Identità Elettronica / CieID)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Natura dello strumento</strong></td>
+                  <td>Credenziali digitali (username, password e app/OTP), senza supporto fisico dedicato.</td>
+                  <td>Documento fisico in policarbonato con microchip RFID/NFC integrato + app CieID.</td>
+                </tr>
+                <tr>
+                  <td><strong>Identity Provider</strong></td>
+                  <td>Gestori privati accreditati da AgID (es. Poste, Aruba, InfoCert, Sielte, Namirial).</td>
+                  <td>Stato italiano (Ministero dell'Interno / IPZS), unico gestore pubblico.</td>
+                </tr>
+                <tr>
+                  <td><strong>Livelli eIDAS</strong></td>
+                  <td>Tipicamente <strong>Livello 1 e 2</strong> (Livello 3 solo con smart card/token specifici).</td>
+                  <td>Progettata nativamente per il <strong>Livello 3</strong> (tessera + PIN), ma utilizzabile anche a <strong>Livello 2</strong> tramite app CieID senza tessera.</td>
+                </tr>
+                <tr>
+                  <td><strong>Età per i giovani</strong></td>
+                  <td>Rilasciato di norma al compimento dei <strong>18 anni</strong>.</td>
+                  <td>Rilasciata fin dalla nascita; attivabile online dai <strong>14 anni</strong> (utile per scuola e servizi giovanili).</td>
+                </tr>
+                <tr>
+                  <td><strong>Costo per il cittadino</strong></td>
+                  <td>Generalmente gratuito (alcuni gestori fanno pagare il riconoscimento iniziale).</td>
+                  <td>Costo fisso di emissione della carta in Comune (~16,79 € + diritti); app CieID gratuita.</td>
+                </tr>
+                <tr>
+                  <td><strong>Durata e uso fisico</strong></td>
+                  <td>Nessuna tessera fisica; utilizzabile esclusivamente online.</td>
+                  <td>Valida 10 anni (5 anni per i minori); vale anche come documento fisico e di viaggio in UE.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="guida-adolescenti" class="card">
+          <h3>4 regole pratiche prima di autorizzare un accesso</h3>
+          <ul class="custom-list" style="margin-top: 0.6rem;">
+            <li><strong>1. Verifica l'URL (Anti-phishing):</strong> Controlla nella barra del browser di trovarti sul dominio ufficiale del tuo gestore (es. <code>poste.it</code> o <code>interno.gov.it</code>) prima di digitare credenziali, per evitare siti truffa clonati.</li>
+            <li><strong>2. Controlla i dati richiesti (Minimizzazione):</strong> Leggi nella schermata di conferma quali informazioni stai autorizzando e rifiuta l'accesso se un sito non istituzionale chiede dati anagrafici sproporzionati rispetto al servizio.</li>
+            <li><strong>3. Tieni segreti PIN, PUK e OTP (Anti-truffa):</strong> Non comunicare a nessuno i tuoi codici personali o temporanei via messaggio, email o telefono: enti pubblici, banche e scuole non li chiedono in questo modo.</li>
+            <li><strong>4. Separa identità legale e social:</strong> Usa SPID e CieID solo per servizi ufficiali (scuola, sanità, Pubblica Amministrazione); sui social network usa account separati e condividi lo stretto necessario per limitare profilazione e furti di dati.</li>
+          </ul>
+        </div>
+
+        <div id="footer-pdf">
+          Scheda riassuntiva generata automaticamente il <strong>__DATA__</strong> (Commit <code>__COMMIT__</code>) · Progetto Educazione Civica e TPSIT
+        </div>
+
+      </div>
+    </section>
+
+    <section id="quiz-interattivo">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Metti alla prova ciò che hai letto</span>
+          <h2>Mini-Quiz: quanto ne sai di Identità Digitale?</h2>
+          <p class="section-desc">Rispondi alle 4 domande per verificare se sai riconoscere rischi e regole di sicurezza.</p>
+        </div>
+
+        <div class="card">
+          <form id="form-quiz">
+            <div class="quiz-item">
+              <p><strong>1. Qual è la differenza tra Identity Provider (IdP) e Service Provider (SP)?</strong></p>
+              <div class="quiz-options">
+                <label><input type="radio" name="q1" value="a"> L'IdP è il sito che vuoi visitare, mentre l'SP è il tuo smartphone.</label>
+                <label><input type="radio" name="q1" value="b"> L'IdP verifica e garantisce la tua identità, mentre l'SP è il servizio online a cui vuoi accedere.</label>
+                <label><input type="radio" name="q1" value="c"> Sono due nomi diversi per indicare lo stesso server.</label>
+              </div>
+            </div>
+
+            <div class="quiz-item">
+              <p><strong>2. Perché accedere appoggiando la CIE fisica allo smartphone (NFC) con PIN è considerato Livello 3 eIDAS?</strong></p>
+              <div class="quiz-options">
+                <label><input type="radio" name="q2" value="a"> Perché usa un microchip crittografico fisico non clonabile da remoto unito a un PIN personale.</label>
+                <label><input type="radio" name="q2" value="b"> Perché richiede tre password diverse.</label>
+                <label><input type="radio" name="q2" value="c"> Perché funziona solo collegati al Wi-Fi di casa.</label>
+              </div>
+            </div>
+
+            <div class="quiz-item">
+              <p><strong>3. Cosa si intende per "Single Point of Failure" nell'identità digitale?</strong></p>
+              <div class="quiz-options">
+                <label><input type="radio" name="q3" value="a"> Un virus che colpisce solo i computer Windows.</label>
+                <label><input type="radio" name="q3" value="b"> Il rischio che, se l'IdP ha un guasto o l'account viene bloccato, perdi l'accesso a tutti i servizi collegati.</label>
+                <label><input type="radio" name="q3" value="c"> La possibilità di avere una sola password per sempre.</label>
+              </div>
+            </div>
+
+            <div class="quiz-item">
+              <p><strong>4. Quale strumento di identità digitale italiana può essere attivato e usato online già dai 14 anni?</strong></p>
+              <div class="quiz-options">
+                <label><input type="radio" name="q4" value="a"> La Carta d'Identità Elettronica (CIE) tramite app CieID.</label>
+                <label><input type="radio" name="q4" value="b"> Nessuno, bisogna aspettare sempre i 21 anni.</label>
+                <label><input type="radio" name="q4" value="c"> Solo la patente di guida digitale.</label>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" onclick="verificaQuiz()">Verifica le risposte</button>
+            <div id="quiz-risultato"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="azione-finale">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Azione finale &amp; Risorse generate dalla Pipeline</span>
+          <h2>Porta questa guida con te</h2>
+          <p class="section-desc">
+            Scarica il promemoria in PDF (generato automaticamente dalla pipeline con le sole conoscenze base) oppure inquadra il QR Code per aprire subito il sito dal tuo smartphone.
+          </p>
+        </div>
+
+        <div class="action-layout">
+          <div>
+            <div class="checklist">
+              <div class="check-card">
+                <strong>1. Attiva la tua CIE</strong><br>
+                <span style="color: var(--text-muted); font-size: 0.9rem;">Se hai già la Carta d'Identità Elettronica e almeno 14 anni, conserva PIN e PUK e attiva CieID.</span>
+              </div>
+              <div class="check-card">
+                <strong>2. Proteggi i tuoi dati</strong><br>
+                <span style="color: var(--text-muted); font-size: 0.9rem;">Controlla sempre quali permessi e attributi concedi ai siti terzi prima di confermare.</span>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+              <a href="guida-identita-digitale.pdf" download class="btn btn-primary">Scarica Guida PDF (Solo Conoscenze Base)</a>
+              <button type="button" class="btn btn-outline" onclick="window.print()">Stampa Scheda</button>
+              <a href="https://www.cartaidentita.interno.gov.it/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Sito ufficiale CIE</a>
+              <a href="https://www.spid.gov.it/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Sito ufficiale SPID</a>
+            </div>
+          </div>
+
+          <div class="qr-card">
+            <strong style="color: var(--primary); font-size: 0.95rem;">Apri il sito da Smartphone</strong>
+            <img src="qrcode.png" alt="QR Code per aprire il sito su smartphone" width="150" height="150"
+              onerror="this.style.display='none'; document.getElementById('qr-local-msg').style.display='block';">
+            <p id="qr-local-msg" style="display: none; font-size: 0.82rem; color: var(--warning); margin: 0.6rem 0;">
+              Anteprima locale: <code>qrcode.png</code> viene creato automaticamente al push su GitHub.
+            </p>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">QR Code generato in automatico dalla pipeline</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer">
+    <div class="container">
+      <p>Progetto di Educazione Civica e TPSIT · Milani &amp; Bettinelli</p>
+      <p>Ultimo aggiornamento: <strong>__DATA__</strong> · Commit: <code>__COMMIT__</code></p>
+      <p class="sources">
+        Fonti verificate:
+        <a href="https://www.agid.gov.it/it/piattaforme/spid" target="_blank" rel="noopener noreferrer">AgID – SPID</a> ·
+        <a href="https://www.cartaidentita.interno.gov.it/" target="_blank" rel="noopener noreferrer">Ministero dell'Interno – CIE</a> ·
+        <a href="https://digital-strategy.ec.europa.eu/it/policies/eidas-regulation" target="_blank" rel="noopener noreferrer">Commissione Europea – Regolamento eIDAS</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function verificaQuiz() {
+      const risposteCorrette = { q1: "b", q2: "a", q3: "b", q4: "a" };
+      let punteggio = 0;
+      let risposteDate = 0;
+
+      for (const domanda in risposteCorrette) {
+        const scelta = document.querySelector('input[name="' + domanda + '"]:checked');
+        if (scelta) {
+          risposteDate++;
+          if (scelta.value === risposteCorrette[domanda]) {
+            punteggio++;
+          }
+        }
+      }
+
+      const box = document.getElementById("quiz-risultato");
+      box.style.display = "block";
+
+      if (risposteDate < 4) {
+        box.style.background = "rgba(251, 191, 36, 0.15)";
+        box.style.color = "#fbbf24";
+        box.textContent = "Rispondi a tutte e 4 le domande prima di verificare il risultato!";
+        return;
+      }
+
+      if (punteggio === 4) {
+        box.style.background = "rgba(52, 211, 153, 0.15)";
+        box.style.color = "#34d399";
+        box.textContent = "Ottimo lavoro! 4 su 4: padroneggi sia gli aspetti tecnici sia i rischi legati alla privacy.";
+      } else if (punteggio >= 2) {
+        box.style.background = "rgba(56, 189, 248, 0.15)";
+        box.style.color = "#38bdf8";
+        box.textContent = "Buon risultato: " + punteggio + " su 4. Rileggi la sezione sui livelli eIDAS e SPID vs CIE per fare en plein!";
+      } else {
+        box.style.background = "rgba(251, 113, 133, 0.15)";
+        box.style.color = "#fb7185";
+        box.textContent = "Hai totalizzato " + punteggio + " su 4. Dai un'occhiata alle conoscenze base qui sopra e riprova!";
+      }
+    }
+  </script>
+</body>
 </html>
