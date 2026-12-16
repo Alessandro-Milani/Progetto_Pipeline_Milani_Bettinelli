@@ -4,6 +4,10 @@ on:
   push:
     branches: [main, bettinelli]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
   pages: write
@@ -16,6 +20,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -31,12 +37,10 @@ jobs:
           DATA=$(TZ='Europe/Rome' date +%d-%m-%Y)
           COMMIT=${GITHUB_SHA::7}
           sed -i "s/__DATA__/$DATA/g; s/__COMMIT__/$COMMIT/g" index.html
-      
-          
-          
+
       - name: Minifica file HTML
         run: npx --yes html-minifier-terser --collapse-whitespace --remove-comments index.html -o index.html
-     
+
       - name: Genera QR Code del sito
         run: |
           URL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
@@ -50,9 +54,10 @@ jobs:
           git add guida-identita-digitale.pdf
           if ! git diff --cached --quiet; then
             git commit -m "Aggiorna guida PDF [skip ci]"
-            git push
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin HEAD:"${GITHUB_REF_NAME}"
           fi
-      
+
       - name: Controlla link e risorse
         run: npx --yes linkinator index.html
 
