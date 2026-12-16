@@ -31,6 +31,19 @@ jobs:
           DATA=$(TZ='Europe/Rome' date +%d-%m-%Y)
           COMMIT=${GITHUB_SHA::7}
           sed -i "s/__DATA__/$DATA/g; s/__COMMIT__/$COMMIT/g" index.html
+      
+      - name: Genera PDF e salvalo nei file della repo
+        run: |
+          google-chrome --headless --disable-gpu --no-sandbox --print-to-pdf=guida-identita-digitale.pdf "file://$PWD/index.html"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add guida-identita-digitale.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "Aggiorna guida PDF [skip ci]"
+            git push
+          fi
+          rm -f guida-identita-digitale.pdf
+          
       - name: Minifica file HTML
         run: npx --yes html-minifier-terser --collapse-whitespace --remove-comments index.html -o index.html
      
@@ -39,9 +52,7 @@ jobs:
           URL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
           npx --yes qrcode -o qrcode.png "$URL"
 
-      - name: Genera PDF scaricabile della guida
-        run: google-chrome --headless --disable-gpu --no-sandbox --print-to-pdf=guida-identita-digitale.pdf "file://$PWD/index.html"
- 
+      
       - name: Controlla link e risorse
         run: npx --yes linkinator index.html
 
