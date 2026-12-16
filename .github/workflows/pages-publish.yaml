@@ -4,51 +4,52 @@ on:
   push:
     branches: [main, bettinelli]
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+concurrency:  #evita che ci siano sovrapposizionei nello stesso workflow
+  group: ${{ github.workflow }}-${{ github.ref }} 
+  cancel-in-progress: true  #se arriva un push mentre quello vecchio è ancora in corso quello vecchio viene interrotto
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
-  actions: read
+permissions:  #permessi che si danno alla pipeline 
+  contents: write  #permette al workflow di scrivere nel repository
+  pages: write      #permette di pubblicare su GitHub Pages
+  id-token: write     #permette di richiedere un token OIDC temporaneo
+  actions: read     #permette la lettura dei dati delle Actions
 
-jobs:
+jobs:             #avvio della parte delle azioni che esegue la pipeline
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
+      - name: Checkout
+        uses: actions/checkout@v4   # usa l’action ufficiale che copia il repository sulla macchina virtuale.
+        with:
+          fetch-depth: 0    #scarica tutta la storia Git
+
+      - name: Setup Pages       
+        uses: actions/configure-pages@v5     #prepara il contesto di GitHub Pages
 
       - name: Cambia colore titolo su branch bettinelli
-        if: github.ref == 'refs/heads/bettinelli'
+        if: github.ref == 'refs/heads/bettinelli'     #sed -i: modifica il file direttamente sul posto
         run: |
           echo "Siamo sul branch bettinelli! Cambio il colore..."
-          sed -i 's/<h1/<h1 style="color: red;"/g' index.html
+          sed -i 's/<h1/<h1 style="color: red;"/g' index.html         
 
-      - name: Inserisci data e commit nel footer
+      - name: Inserisci data e commit nel footer #sed -i: modifica il file direttamente sul posto
         run: |
           DATA=$(TZ='Europe/Rome' date +%d-%m-%Y)
           COMMIT=${GITHUB_SHA::7}
           sed -i "s/__DATA__/$DATA/g; s/__COMMIT__/$COMMIT/g" index.html
 
-      - name: Minifica file HTML
-        run: npx --yes html-minifier-terser --collapse-whitespace --remove-comments index.html -o index.html
+      - name: Minifica file HTML    #npx esegue un pacchetto npm (blocco di codice ad esempio js che in questo caso è html-minifier-terser) senza doverlo installare manualmente nel progetto.--yes: accetta automaticamente eventuali richieste di installazione.
+        run: npx --yes html-minifier-terser --collapse-whitespace --remove-comments index.html -o index.html  #legge e scrive (-o) su file
 
-      - name: Genera QR Code del sito
+      - name: Genera QR Code del sito   #crea una variabile shell con l’indirizzo del sito
         run: |
           URL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
           npx --yes qrcode -o qrcode.png "$URL"
 
-      - name: Genera PDF e salvalo nei file della repo
+      - name: Genera PDF e salvalo nei file della repo #runna su un chrome molto semplificato (no interfaccia grafica, no gpu, no sandbox e crea un pdf nell'indirizzo di memoria corrente)
         run: |
-          google-chrome --headless --disable-gpu --no-sandbox --print-to-pdf=guida-identita-digitale.pdf "file://$PWD/index.html"
+          google-chrome --headless --disable-gpu --no-sandbox --print-to-pdf=guida-identita-digitale.pdf "file://$PWD/index.html"   
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add guida-identita-digitale.pdf
@@ -57,13 +58,23 @@ jobs:
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi
+        
+        #viene eseguito solo se il PDF è cambiato. Serve a evitare commit vuoti.[skip ci]: dice a GitHub Actions di non avviare un nuovo workflow per questo commit evitando un loop
+        #scarica gli aggiornamenti dal repository remoto.
+
+        #--rebase: mette il commit locale del PDF sopra gli eventuali nuovi commit remoti, invece di creare un merge commit.
+        #--autostash: salva temporaneamente le modifiche locali non committate, come index.html minificato, esegue il rebase e poi le riapplica.
+        #origin: nome del repository remoto.
+        #${GITHUB_REF_NAME}: nome del branch corrente, ad esempio main o bettinelli
+
+        #fi chiude il blocco if
 
       - name: Controlla link e risorse
-        continue-on-error: true
-        run: npx --yes linkinator index.html --skip 'cartaidentita\.interno\.gov\.it'
+        
+        run: npx --yes linkinator index.html --skip 'cartaidentita\.interno\.gov\.it'   # esclude dal controllo il dominio cartaidentita.interno.gov.it, che può non rispondere dai runner GitHub
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v3    #crea l’archivio che GitHub Pages dovrà pubblicare.
         with:
           path: .
 
@@ -77,3 +88,5 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+        #carica il sito
