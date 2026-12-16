@@ -38,6 +38,9 @@ jobs:
         run: |
           URL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
           npx --yes qrcode -o qrcode.png "$URL"
+
+      - name: Genera PDF scaricabile della guida
+        run: google-chrome --headless --disable-gpu --no-sandbox --print-to-pdf=guida-identita-digitale.pdf "file://$PWD/index.html"
  
       - name: Controlla link e risorse
         run: npx --yes linkinator index.html
