@@ -42,7 +42,7 @@ jobs:
             git commit -m "Aggiorna guida PDF [skip ci]"
             git push
           fi
-          rm -f guida-identita-digitale.pdf
+          
           
       - name: Minifica file HTML
         run: npx --yes html-minifier-terser --collapse-whitespace --remove-comments index.html -o index.html
