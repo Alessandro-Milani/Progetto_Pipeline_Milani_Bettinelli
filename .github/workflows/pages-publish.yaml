@@ -34,6 +34,9 @@ jobs:
       - name: Minifica file HTML
         run: npx --yes html-minifier-terser --collapse-whitespace --remove-comments index.html -o index.html
       
+      - name: Controlla link e risorse
+        run: npx --yes linkinator index.html
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
