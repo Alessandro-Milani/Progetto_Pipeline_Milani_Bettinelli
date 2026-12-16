@@ -1,62 +1,64 @@
-name: prova pipeline, useless
+  name: prova pipeline, Bettinelli-Milani
 
-on:
-  push:
-    branches: [main, bettinelli]
+  on:
+    push:
+      branches: [main, bettinelli]
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-  actions: read
+  permissions:
+    contents: write
+    pages: write
+    id-token: write
+    actions: read
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+  jobs:
+    build:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Checkout
+          uses: actions/checkout@v4
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
+        - name: Setup Pages
+          uses: actions/configure-pages@v5
 
-      - name: Cambia colore titolo su branch bettinelli
-        if: github.ref == 'refs/heads/bettinelli'
-        run: |
-          echo "Siamo sul branch bettinelli! Cambio il colore..."
-          sed -i 's/<h1/<h1 style="color: red;"/g' index.html
+        - name: Cambia colore titolo su branch bettinelli
+          if: github.ref == 'refs/heads/bettinelli'
+          run: |
+            echo "Siamo sul branch bettinelli! Cambio il colore..."
+            sed -i 's/<h1/<h1 style="color: red;"/g' index.html
 
-      - name: Inserisci data e commit nel footer
-        run: |
-          DATA=$(TZ='Europe/Rome' date +%d-%m-%Y)
-          COMMIT=${GITHUB_SHA::7}
-          sed -i "s/__DATA__/$DATA/g; s/__COMMIT__/$COMMIT/g" index.html
-      - name: Minifica file HTML
-        run: npx --yes html-minifier-terser --collapse-whitespace --remove-comments index.html -o index.html
-     
-      - name: Genera QR Code del sito
-        run: |
-          URL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
-          npx --yes qrcode -o qrcode.png "$URL"
+        - name: Inserisci data e commit nel footer
+          run: |
+            DATA=$(TZ='Europe/Rome' date +%d-%m-%Y)
+            COMMIT=${GITHUB_SHA::7}
+            sed -i "s/__DATA__/$DATA/g; s/__COMMIT__/$COMMIT/g" index.html
+        - name: Minifica file HTML
+          run: npx --yes html-minifier-terser --collapse-whitespace --remove-comments index.html -o index.html
+      
+        - name: Genera QR Code del sito
+          run: |
+            URL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+            npx --yes qrcode -o qrcode.png "$URL"
 
-      - name: Genera PDF scaricabile della guida
-        run: google-chrome --headless --disable-gpu --no-sandbox --print-to-pdf=guida-identita-digitale.pdf "file://$PWD/index.html"
- 
-      - name: Controlla link e risorse
-        run: npx --yes linkinator index.html
+        - name: Genera PDF scaricabile della guida
+          run: google-chrome --headless --disable-gpu --no-sandbox --print-to-pdf=guida-identita-digitale.pdf "file://$PWD/index.html"
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
+        
+  
+        - name: Controlla link e risorse
+          run: npx --yes linkinator index.html
 
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+        - name: Upload artifact
+          uses: actions/upload-pages-artifact@v3
+          with:
+            path: .
+
+    deploy:
+      environment:
+        name: github-pages
+        url: ${{ steps.deployment.outputs.page_url }}
+      runs-on: ubuntu-latest
+      needs: build
+      steps:
+        - name: Deploy to GitHub Pages
+          id: deployment
+          uses: actions/deploy-pages@v4
