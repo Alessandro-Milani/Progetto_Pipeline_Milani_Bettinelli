@@ -66,7 +66,7 @@ Il workflow si trova in `.github/workflows/pages-publish.yaml`.
 | **Minifica HTML** | Comprime `index.html` con `html-minifier-terser` (`--collapse-whitespace --remove-comments`) prima della pubblicazione | Il job si interrompe: il sito non viene pubblicato |
 | **Genera QR Code** | Crea `qrcode.png` con il link del sito pubblicato | Il job si interrompe: il sito non viene pubblicato |
 | **Genera PDF** | Genera `guida-identita-digitale.pdf` da `index.html` con Chrome headless e lo salva nel repository con un commit automatico del bot (`git pull --rebase --autostash` prima del push) | Il job si interrompe: il sito non viene pubblicato |
-| **Controlla link e risorse** | `linkinator` verifica i link a `index.html`, PDF, QR Code e alle fonti esterne (escluso il dominio `cartaidentita.interno.gov.it`, instabile sui runner) | Non blocca il deploy (`continue-on-error: true`) per non fermare la pubblicazione se un sito esterno è temporaneamente irraggiungibile |
+| **Controlla link e risorse** | `linkinator` verifica i link a `index.html`, PDF, QR Code e alle fonti esterne (escluso il dominio `cartaidentita.interno.gov.it`, instabile sui runner) | Blocca il deploy |
 | **Upload artifact** | Impacchetta la cartella del sito con `actions/upload-pages-artifact@v3` | Il deploy non parte |
 | **Deploy to GitHub Pages** | Pubblica l'artifact con `actions/deploy-pages@v4` nell'ambiente `github-pages` | Il sito rimane alla versione precedente |
 
