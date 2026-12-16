@@ -1,4 +1,4 @@
-name: prova pipeline, useless
+name: progetto pipeline - Bettinelli e Milani
 
 on:
   push:
